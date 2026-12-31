@@ -187,6 +187,7 @@ input[type=range]:focus-visible{outline:2px solid #fff}
 .reel a:hover img{transform:scale(1.045)}
 .reel .go{display:grid;place-items:center;background:var(--red);color:#fff}.reel .go svg.i{fill:none;width:22px;height:22px}.reel .go svg:not(.i){width:20px;height:20px;fill:currentColor}
 .reel b{font-weight:700;line-height:1.15;transition:color .25s}.reel a:hover b{color:var(--red)}
+@media(min-width:761px){.solo .still{aspect-ratio:21/9}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.reel .sq{aspect-ratio:4/3}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) 42px;min-height:46px}
@@ -195,8 +196,7 @@ input[type=range]:focus-visible{outline:2px solid #fff}
 .reel .films a{display:grid;grid-template-columns:38% minmax(0,1fr) 42px}
 .reel .films .still{aspect-ratio:auto}.films .still::before{content:"";display:block;padding-top:56.250%}.reel .films img{position:absolute;inset:0}
 .films .txt{padding:14px 16px 11px}.films b{display:block;font-size:20px}.films i{display:block;font-style:normal;font-size:16px;line-height:1.25;font-weight:600;color:var(--red);margin-top:2px}.films p{margin:5px 0 0;font-size:16px;line-height:1.35;color:#343b4c}
-.bumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media(min-width:761px){.bumps a:nth-child(-n+2){grid-column:span 2}}
+.bumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .reel .bumps .go{position:absolute;left:0;bottom:0;height:28px;padding:3px 9px 0;font-size:15px;font-weight:700}
 
 /* Writings: a card with the logline and download, beside a page-by-page preview */
@@ -518,11 +518,11 @@ $('t1').textContent=fmt(A[0].tr[0][2]);[$('vol'),$('seek'),$('mix'),$('decay')].
 
 /* ---- Movies and Animation: reels of stills that open on YouTube ---- */
 {
-const VA=[['IOvbzTobxHQ','Sun\u2019s Getting Low'],['eQo8Zzfa15E','Glass Architecture']];
+const VA=[['IOvbzTobxHQ','Sun\u2019s Getting Low']];
 const FILMS=[['Ryiy1XrdMBw','Vibes Cubed','An experimental visual short film exploring American suburbia, consumer nostalgia, and the surrealism of everyday life.'],
 ['bG3zyw-75-w','More Over Oligarchs','An ambient expressionist film following a lone wanderer from the countryside into suburban America, searching for solace in the overlooked back alleys and drifting field recordings of everyday life.'],
 ['MSGPWjxTDUg','But I Can Still Repent Though, Right?','Exploring the hidden sin that is embedded into modern religious culture, <em>But I Can Still Repent Though, Right?</em> is a silent film that uses progressive ambient music to tell the stories of 3 sinners that struggle with their vices vs their faith.']];
-const BUMPS=['1Q1y1acYINw','lqXqq5QqVqk','B_J9Fb5hTvY','tuRnUS1zM7Y','f8E9jV8y4Bc','yTtD7SKSjl0','IZ6zVx4Wn1M','bC4ypXMyrsI','nr3QM84T_74','9fu7sXfO0jU','9MBIyXNiU0w','rytPDKrGhSU','SNgETW4tD3o','CEWZCePpREo'];
+const BUMPS=['1Q1y1acYINw','lqXqq5QqVqk','bC4ypXMyrsI','9MBIyXNiU0w'];
 const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2v16l13-8z"/></svg>',still=(id,c='')=>`<span class="still ${c}"><img src="img/film/${id}.jpg" alt="" loading="lazy" draggable="false"></span>`,at=(id,l)=>`<a href="https://youtu.be/${id}" target="_blank" rel="noopener"${l?` aria-label="${l}"`:''}>`;
 const tile=(v,c)=>at(v[0])+still(v[0],c)+`<span class="cap"><b>${v[1]}</b><span class="go">${play}</span></span></a>`;
 const MV=[['kK7nRxs1heU','Ambient Hearts'],['fsxFhGxCxpY','Nitewave']];
@@ -539,7 +539,7 @@ const reels=(id,L)=>{
  mark(0);
 };
 reels('pg-movies',[
- ['Visual albums','Visual Albums',`<div class="two">${VA.map(v=>tile(v)).join('')}</div>`],
+ ['Visual album','Visual Album',`<div class="solo">${VA.map(v=>tile(v)).join('')}</div>`],
  ['Films','Films',`<div class="films">${FILMS.map(v=>at(v[0])+still(v[0])+`<span class="txt"><b>${v[1]}</b><p>${v[2]}</p></span><span class="go">${play}</span></a>`).join('')}</div>`],
  ['Bumpers','X-Perimental Visual Bumpers',`<div class="bumps">${BUMPS.map((v,i)=>{const n=String(i+1).padStart(2,'0');return at(v,'Bumper '+n)+still(v)+`<span class="go">${n}</span></a>`}).join('')}</div>`]]);
 /* Software: [address, picture, name, kind, what it does] */
@@ -568,14 +568,11 @@ const W=[
  log:'After escaping the motel, Timothy learns who the figure with the stop sign really is, and has to go back for Claire.',
  note:'An outline, not script pages. It picks up where <button type="button" data-to="0">Act I</button> ends and gives away the ending.',
  f:'nitestop-acts-2-3-outline',n:3,w:1240,h:1752,save:'NITESTOP - Acts II and III Step Outline - Mayur Pande.pdf',get:'Download the outline',size:'73 KB'},
-{tab:'Dante Crow',act:'Short script',t:'Dante Crow',by:'Written by Mayur Pande and Alex Hager. 13 pages.',
- log:'In a city split between two rival factions, a guilt-ridden enforcer loses control to the masked vigilante inside him, while a detective nobody believes closes in on whoever is pulling the strings.',
- note:'',f:'dante-crow',n:13,w:1240,h:1605,save:'Dante Crow - Mayur Pande and Alex Hager.pdf',get:'Download the script',size:'30 KB'},
 {tab:'Esoteric Americana',act:'True story',t:'Esoteric Americana',by:'By Mayur Pande, writing as Origami Ultra. 7 pages.',
  log:'Driving home from Florida, a family stops for the night at a motel in Walterboro, South Carolina, where the door won’t lock. What plays on the television at 2 a.m. gives a name to the America he has been trying to capture ever since.',
  note:'',f:'esoteric-americana',jpg:[1,6],n:7,w:1240,h:1752,save:'Esoteric Americana - Mayur Pande.pdf',get:'Download the story',size:'2.3 MB'}];
 /* two sections; each lists its pieces in the row under the tabs */
-const SEC=[['Scripts',[0,1,2]],['Stories & Memories',[3]]],secOf=i=>SEC.findIndex(x=>x[1].includes(i));
+const SEC=[['Scripts',[0,1]],['Stories & Memories',[2]]],secOf=i=>SEC.findIndex(x=>x[1].includes(i));
 const ic=p=>`<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="${p}"/></svg>`;
 $('pg-writings').innerHTML=`<div class="tabs" style="--n:2" role="tablist" aria-label="Kinds of writing"><u><svg viewBox="0 0 100 27" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C30 -9 70 -9 100 27z"/></svg></u>${SEC.map(x=>`<button type="button" role="tab">${x[0].replace('&','&amp;')}</button>`).join('')}</div>
 <div id="pieces" role="group" aria-label="Pieces"></div>
