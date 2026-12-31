@@ -45,11 +45,11 @@ h1 svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;fill:var(--re
 #flagship:focus-visible{outline:3px solid #fff;outline-offset:4px}
 
 /* Home: his photographs on the left, dissolving into each other and into the black around the globe */
-#me{position:fixed;left:0;top:0;bottom:calc(var(--bar) - 30px);width:76vw;pointer-events:none;transition:opacity 1s ease-in-out;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(90deg,#000 50%,rgba(0,0,0,.55) 70%,transparent 97%)}
+#me{position:fixed;left:0;top:0;bottom:0;width:76vw;pointer-events:none;transition:opacity 1s ease-in-out;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(90deg,#000 50%,rgba(0,0,0,.55) 70%,transparent 97%)}
 body.in #me{opacity:0}
 #me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 #me img.was{opacity:1;z-index:1}#me img.on{opacity:1;z-index:2;transition:opacity 2.4s ease-in-out}
-#me::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(135deg,rgba(3,5,11,.82),rgba(3,5,11,.38) 34%,transparent 56%),linear-gradient(transparent 70%,rgba(3,4,9,.6))}
+#me::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(135deg,rgba(3,5,11,.82),rgba(3,5,11,.38) 34%,transparent 56%)}
 
 /* Tabs: seed heads on tendrils, grown from the plants */
 #lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;transition:opacity .5s}
@@ -266,7 +266,9 @@ input[type=range]:focus-visible{outline:2px solid #fff}
 
 
 /* Channel bar: white strip, red cell with a rising arc, double red rule */
-#bar{position:fixed;z-index:4;inset:auto 0 0;height:var(--bar);padding:36px clamp(16px,3.1vw,48px) 0;background:rgba(3,4,9,.9)}
+#bar{position:fixed;z-index:4;inset:auto 0 0;height:var(--bar);padding:36px clamp(16px,3.1vw,48px) 0;background:rgba(3,4,9,.9);transition:background-color .8s}
+/* on Home the photograph runs behind the bar to the foot of the screen */
+body:not(.in) #bar{background-color:transparent}
 #row{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:54px;background:#e9edf0}
 #row button{position:relative;z-index:1;color:#171b26;font-size:20px;font-weight:700;text-transform:uppercase;padding-top:3px;transition:color .35s}
 #row button:hover{color:var(--red)}
@@ -283,7 +285,7 @@ input[type=range]:focus-visible{outline:2px solid #fff}
  header{top:16px;width:min(300px,100vw - 32px)}
  /* on a phone the photographs sit between the name and the globe */
  #flagship{margin-top:8px}
- #me{top:176px;bottom:auto;width:100%;height:calc((100vh - var(--bar) - 176px)*.44);--m:linear-gradient(transparent,#000 14%,#000 56%,transparent)}#me::after{background:rgba(3,5,11,.12)}
+ #me{top:176px;bottom:auto;width:100%;height:calc((100vh - var(--bar) - 176px)*.66);--m:linear-gradient(transparent,#000 9%,#000 48%,rgba(0,0,0,.45) 72%,transparent)}#me::after{background:rgba(3,5,11,.12)}
 
  .seed{width:52px;height:52px}#tabs button{gap:5px}#tabs b{font-size:18px}
  
@@ -682,11 +684,11 @@ const E=1;                                     /* a true sphere: width equals he
 const pose=j=>{
  const W=innerWidth,H=innerHeight,bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')),h=H-bar;
  if(W<=760){
-  if(j<0){const m=$('me').getBoundingClientRect(),top=m.top+m.height*.66,room=h-top-20;return{x:W/2,y:top+room*.55,s:Math.min(W*.222,room*.215),t:0}}
+  if(j<0){const m=$('me').getBoundingClientRect(),top=m.top+m.height*.44,room=h-top-20;return{x:W/2,y:top+room*.55,s:Math.min(W*.222,room*.215),t:0}}
   if(j<NC)return{x:W*.5,y:h*1.02,s:W*.5,t:[0,72,-170,-100,-225,35][j]};
   if(j<NC){const s=Math.min(W*.44,h*.33);return{x:W*.5,y:h*.9-s,s,t:j*72}}
   const s=Math.min(W*.46,h*.29);return{x:W*.54,y:h*.26+2.06*s,s,t:90-ALL[j].a}}
- if(j<0)return{x:W*.775,y:h*.53,s:Math.min(h*.215,W*.102),t:0};
+ if(j<0)return{x:W*.745,y:h*.53,s:Math.min(h*.215,W*.102),t:0};
  if(j<NC){const s=Math.max(90,Math.min(h*.35,W*.165,(h*.96-270)/1.86));return{x:W*.178,y:h*.96-s*.86,s,t:[0,72,-170,-100,-225,35][j]}}   /* pages with work on them: the globe makes room */
  if(j<NC){const s=Math.min(h*.365,W*.235);return{x:W*.665,y:h*.95-s,s,t:j*72}}
  /* the biography and the resume take the right, so their trees stand under the title */
@@ -700,11 +702,11 @@ const place=()=>{
   const f=frame(o,0),el=$('tab-'+o.k),w=el.offsetWidth,h=el.offsetHeight,sd=el.firstChild.getBoundingClientRect().width,left=el.classList.contains('l'),wide=W>760;
   const at=(k,q=0)=>[P.x+(f[0]+f[2]*k+f[3]*q)*P.s,P.y-(f[1]+f[3]*k-f[2]*q)*P.s];
   /* where the seed head sits, then the label beside it */
-  let[cx,cy]=o.a===90?(wide?at(.22,1.08):at(1.42)):at(1.0);
-  if(o.a!==90)cy+=(f[3]>0?-1:1)*P.s*.95;
+  let[cx,cy]=o.a===90?(wide?at(.22,1.08):at(1.42)):at(wide?.5:1.0);
+  if(o.a!==90)cy+=(f[3]>0?-1:1)*P.s*(wide?1.2:.95);
   let x=left?cx+sd/2-w:cx-sd/2,y=cy-h/2;
   if(!wide&&o.a===90)x=cx-sd/2;
-  x=Math.max(8,Math.min(W-w-8,x));y=Math.max(8,Math.min(H-h-(wide?130:118),y));
+  {const m=wide?Math.min(48,W*.031):8;x=Math.max(m,Math.min(W-w-m,x))}y=Math.max(8,Math.min(H-h-(wide?130:118),y));
   /* on a phone the top label stays below the name block */
   if(o.a===90){const fl=$('flagship').getBoundingClientRect();if(!wide)y=Math.max(y,fl.bottom+3)}
   el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
