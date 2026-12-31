@@ -39,12 +39,17 @@ h1 svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;fill:var(--re
 .nyu{padding-top:.7cqw;font-size:max(13px,3.950cqw);line-height:1.25;color:#b3b8c0}
 .rules{height:9px;margin-top:3cqw;background:linear-gradient(var(--red) 0 3px,transparent 3px 6px,var(--red) 6px 9px);-webkit-mask:var(--cut);mask:var(--cut);--cut:linear-gradient(90deg,#000 6.800%,transparent 0 9.200%,#000 0 92%,transparent 0 94.600%,#000 0)}
 
-/* Flagship project: the name block's twin, on the right */
-#flagship{position:fixed;z-index:3;right:clamp(16px,3.1vw,48px);top:clamp(18px,3.8vh,36px);display:grid;grid-template-columns:auto auto;align-items:center;column-gap:18px;color:#fff;text-align:right;text-decoration:none;white-space:nowrap;text-shadow:0 0 10px rgba(3,4,9,.75);transition:opacity .5s,visibility .5s}
-body.in #flagship{opacity:0;visibility:hidden}
-#flagship small,#flagship b{display:block;line-height:1.25}#flagship small{font-size:clamp(15px,1.25vw,18px);color:#9a9ea6}#flagship b{margin-top:3px;font-size:clamp(20px,1.7vw,25px);font-weight:500}
-#flagship svg{width:20px;height:20px;overflow:visible;transition:transform .3s}#flagship:hover svg,#flagship:focus-visible svg{transform:translate(3px,-3px)}
-#flagship:focus-visible{outline:3px solid #fff;outline-offset:6px}
+/* the link to the independent project closes the name block */
+#flagship{display:inline-flex;align-items:center;gap:10px;margin-top:3.600cqw;padding:2px 0;color:#fff;font-size:max(18px,6.200cqw);line-height:1.2;font-weight:500;text-decoration:none;white-space:nowrap;text-shadow:0 0 10px rgba(3,4,9,.75)}
+#flagship svg{width:.8em;height:.8em;margin-top:-.15em;overflow:visible;transition:transform .3s}#flagship:hover svg,#flagship:focus-visible svg{transform:translate(3px,-3px)}
+#flagship:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* Home: his photographs on the left, dissolving into each other and into the black around the globe */
+#me{position:fixed;left:0;top:0;bottom:calc(var(--bar) - 30px);width:76vw;pointer-events:none;transition:opacity 1s ease-in-out;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(90deg,#000 50%,rgba(0,0,0,.55) 70%,transparent 97%)}
+body.in #me{opacity:0}
+#me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#me img.was{opacity:1;z-index:1}#me img.on{opacity:1;z-index:2;transition:opacity 2.4s ease-in-out}
+#me::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(135deg,rgba(3,5,11,.82),rgba(3,5,11,.38) 34%,transparent 56%),linear-gradient(transparent 70%,rgba(3,4,9,.6))}
 
 /* Tabs: seed heads on tendrils, grown from the plants */
 #lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;transition:opacity .5s}
@@ -276,8 +281,9 @@ input[type=range]:focus-visible{outline:2px solid #fff}
 @media(max-width:760px){
  :root{--bar:112px}
  header{top:16px;width:min(300px,100vw - 32px)}
- /* on a phone the pair stacks, so the second becomes one slim row */
- #flagship{top:152px;column-gap:14px}
+ /* on a phone the photographs sit between the name and the globe */
+ #flagship{margin-top:8px}
+ #me{top:176px;bottom:auto;width:100%;height:calc((100vh - var(--bar) - 176px)*.44);--m:linear-gradient(transparent,#000 14%,#000 56%,transparent)}#me::after{background:rgba(3,5,11,.12)}
 
  .seed{width:52px;height:52px}#tabs button{gap:5px}#tabs b{font-size:18px}
  
@@ -304,6 +310,7 @@ input[type=range]:focus-visible{outline:2px solid #fff}
 </head>
 <body>
 <div id="photos"></div><div class="shade"></div>
+<div id="me"><img src="img/me/1.jpg" alt="A camcorder held up in a fluorescent-lit hallway" style="object-position:50% 30%" class=on><img data-src="img/me/2.jpg" alt="A photographer in a blue cap shooting from beside a staircase" style="object-position:50% 40%"><img data-src="img/me/3.jpg" alt="A recording session in a music studio" style="object-position:0% 40%"><img data-src="img/me/4.jpg" alt="Monitoring sound on headphones" style="object-position:50% 40%"><img data-src="img/me/5.jpg" alt="Recording sound on a New York street at night" style="object-position:50% 30%"></div>
 <canvas id="eco" aria-hidden="true"></canvas>
 <svg id="lines" aria-hidden="true"></svg>
 
@@ -312,9 +319,9 @@ input[type=range]:focus-visible{outline:2px solid #fff}
  <p class="what">Multidisciplinary Artist &amp; Creative Director</p>
  <p class="nyu">Student at New York University</p>
  <div class="rules"></div>
+ <a id="flagship" href="https://origamiultra.com/" target="_blank" rel="noopener">origamiultra.com<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10"/></svg></a>
 </header>
 
-<a id="flagship" href="https://origamiultra.com/" target="_blank" rel="noopener"><span><small>Independent Creative Project</small><b>origamiultra.com</b></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10"/></svg></a>
 
 
 <div id="tabs"></div>
@@ -378,6 +385,13 @@ for(const o of C){const d=document.createElement('div');d.className='photo';d.id
 /* ---- Resume ---- */
 let rsave=null;window.claude?.use?.('downloads').then(d=>rsave=d).catch(()=>{});
 $('rget').onclick=async e=>{if(!rsave)return;e.preventDefault();$('rsaid').textContent='';try{const b=await(await fetch('docs/mayur-pande-resume.pdf')).blob();await rsave.save({filename:'Mayur Pande - Resume.pdf',data:b})}catch(x){if(x?.code!=='declined')$('rsaid').textContent='The download did not start. Please try again.'}};
+
+/* ---- Home photographs: each new one fades in over the last ---- */
+{const P=[...$('me').children];let i=0,busy=false;
+ const load=k=>{const m=P[k];if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}return m.decode().catch(()=>{})};
+ const next=async()=>{if(busy||document.hidden||document.body.classList.contains('in')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  busy=true;const k=(i+1)%P.length;await load(k);P.forEach(m=>m.classList.remove('was'));P[i].classList.replace('on','was');P[k].offsetWidth;P[k].classList.add('on');i=k;busy=false;load((k+1)%P.length)};
+ setInterval(next,6500);addEventListener('load',()=>load(1))}
 
 /* ---- Contact ---- */
 $('copy').onclick=async()=>{const t='mayurpande07@gmail.com';let ok=0;
@@ -668,11 +682,11 @@ const E=1;                                     /* a true sphere: width equals he
 const pose=j=>{
  const W=innerWidth,H=innerHeight,bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')),h=H-bar;
  if(W<=760){
-  if(j<0){const top=$('flagship').getBoundingClientRect().bottom+4,room=h-top-24;return{x:W/2,y:top+room*.55,s:Math.min(W*.222,room*.205),t:0}}
+  if(j<0){const m=$('me').getBoundingClientRect(),top=m.top+m.height*.66,room=h-top-20;return{x:W/2,y:top+room*.55,s:Math.min(W*.222,room*.215),t:0}}
   if(j<NC)return{x:W*.5,y:h*1.02,s:W*.5,t:[0,72,-170,-100,-225,35][j]};
   if(j<NC){const s=Math.min(W*.44,h*.33);return{x:W*.5,y:h*.9-s,s,t:j*72}}
   const s=Math.min(W*.46,h*.29);return{x:W*.54,y:h*.26+2.06*s,s,t:90-ALL[j].a}}
- if(j<0)return W<1180?{x:W/2,y:h*.61,s:Math.min(h*.235,W*.145),t:0}:{x:W/2,y:h*.585,s:Math.min(h*.262,W*.15),t:0};
+ if(j<0)return{x:W*.775,y:h*.53,s:Math.min(h*.215,W*.102),t:0};
  if(j<NC){const s=Math.max(90,Math.min(h*.35,W*.165,(h*.96-270)/1.86));return{x:W*.178,y:h*.96-s*.86,s,t:[0,72,-170,-100,-225,35][j]}}   /* pages with work on them: the globe makes room */
  if(j<NC){const s=Math.min(h*.365,W*.235);return{x:W*.665,y:h*.95-s,s,t:j*72}}
  /* the biography and the resume take the right, so their trees stand under the title */
@@ -686,13 +700,13 @@ const place=()=>{
   const f=frame(o,0),el=$('tab-'+o.k),w=el.offsetWidth,h=el.offsetHeight,sd=el.firstChild.getBoundingClientRect().width,left=el.classList.contains('l'),wide=W>760;
   const at=(k,q=0)=>[P.x+(f[0]+f[2]*k+f[3]*q)*P.s,P.y-(f[1]+f[3]*k-f[2]*q)*P.s];
   /* where the seed head sits, then the label beside it */
-  let[cx,cy]=o.a===90?(wide?at(.22,1.08):at(1.42)):wide?at(o.h+.36):at(1.0);
-  if(!wide&&o.a!==90)cy+=(f[3]>0?-1:1)*P.s*.95;
+  let[cx,cy]=o.a===90?(wide?at(.22,1.08):at(1.42)):at(1.0);
+  if(o.a!==90)cy+=(f[3]>0?-1:1)*P.s*.95;
   let x=left?cx+sd/2-w:cx-sd/2,y=cy-h/2;
   if(!wide&&o.a===90)x=cx-sd/2;
   x=Math.max(8,Math.min(W-w-8,x));y=Math.max(8,Math.min(H-h-(wide?130:118),y));
-  /* the top label never runs under the flagship block */
-  if(o.a===90){const fl=$('flagship').getBoundingClientRect();if(x+w>fl.left-14)y=Math.max(y,fl.bottom+(wide?6:3))}
+  /* on a phone the top label stays below the name block */
+  if(o.a===90){const fl=$('flagship').getBoundingClientRect();if(!wide)y=Math.max(y,fl.bottom+3)}
   el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
   cx=left?x+w-sd/2:x+sd/2;cy=y+h/2;
   /* tendril: leaves the crown, curls once, ends under the seed head */
